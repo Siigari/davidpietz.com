@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Quarter · David Pietz</title>
+<meta name="theme-color" content="#FF6A00">
+<meta name="description" content="Some sizes can be tied together perfectly. The others miss, and the best they can do is always a quarter of the step.">
+<meta property="og:title" content="The Quarter">
+<meta property="og:description" content="Some sizes can be tied together perfectly. The others miss, and the best they can do is always a quarter of the step.">
+<meta property="og:image" content="https://davidpietz.com/quarter/quarter.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../css/site.css">
+<style>
+/* the cartons: every carton has one cup more than eggs */
+article.case figure.eggs { width: min(1320px, 100%); margin: 6px 0 34px; }
+/* the size, the way physicists write it, and what every number is */
+.size { display: grid; justify-content: center; justify-items: stretch; width: max-content; max-width: 100%; margin: 0 auto; }
+.nums { display: flex; align-items: flex-start; justify-content: center; gap: clamp(8px, 1.3vw, 24px); }
+.nums > i { font: 800 clamp(20px, 2.3vw, 36px)/1 "Mona Sans", system-ui, sans-serif; color: var(--soft); margin-top: clamp(14px, 2vw, 34px); }
+.num { display: grid; justify-items: center; } .num b { font: italic 900 clamp(50px, 6.2vw, 100px)/.95 var(--show); letter-spacing: -.03em; font-variant-numeric: lining-nums; }
+.num em, .alls { font: 700 17px/1.2 "Mona Sans", system-ui, sans-serif; white-space: nowrap; } .num em { display: flex; align-items: center; gap: 7px; margin-top: 6px; }
+.num small { font: 500 16px/1.2 "Mona Sans", system-ui, sans-serif; color: var(--soft); margin-top: 3px; white-space: nowrap; }
+.num.k b, .num.k em { color: var(--peel); } .num.e b, .num.e em { color: var(--gold); } .num.c b, .num.c em { color: var(--pith); }
+.num .two { display: flex; align-items: flex-start; gap: clamp(8px, 1.3vw, 24px); } .num .two i { font: 800 clamp(20px, 2.3vw, 36px)/1 "Mona Sans", system-ui, sans-serif; color: var(--soft); margin-top: clamp(14px, 2vw, 34px); }
+.num .two { position: relative; } .num .two::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; background: var(--pith); } .num.e .two::after { background: var(--gold); }
+@media (max-width: 480px) { .num small { white-space: normal; width: 5.4em; text-align: center; } }
+.alls { justify-self: stretch; text-align: center; color: var(--soft); margin-top: 8px; padding-top: 7px; position: relative; } .alls::before { content: ""; position: absolute; left: 0; right: 0; top: -5px; height: 7px; border: 2px solid rgba(255, 233, 218, .42); border-top: 0; border-radius: 0 0 7px 7px; }
+.ic { display: inline-block; flex: none; } .ic.egg { width: 13px; height: 17px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--gold); } .ic.cup0 { width: 17px; height: 17px; border-radius: 50%; background: #0D0206; border: 2px solid var(--pith); } .ic.box { width: 25px; height: 16px; border-radius: 6px; background: var(--plum); border: 2px solid var(--peel); }
+/* the rungs: a display, nothing to grab and nothing to select */
+.eggs .look, .eggs .look * { user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; cursor: default; }
+.lad { position: relative; height: 44px; } .lad::before { content: ""; position: absolute; left: 0; right: 0; top: 13px; height: 2px; background: var(--soft); opacity: .55; }
+.lad s { position: absolute; top: 5px; width: 2px; height: 18px; margin-left: -1px; background: var(--soft); } .lad span { position: absolute; top: 24px; transform: translateX(-50%); font: 600 16px/1.2 "Mona Sans", system-ui, sans-serif; color: var(--soft); } .lad span.on { color: var(--gold); } .lad i { position: absolute; right: 0; top: 5px; height: 18px; background: linear-gradient(90deg, rgba(224, 191, 175, .5), rgba(224, 191, 175, .12)); }
+.eggs .row > span, .eggs .row > .q { align-self: start; margin-top: 1px; }
+.lad u { position: absolute; top: 11px; height: 6px; border-radius: 3px; background: var(--peel); } .lad b { position: absolute; top: 4px; width: 15px; height: 20px; margin-left: -7.5px; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: var(--peel); box-shadow: 0 0 0 3px var(--night); } .lad b.on { background: var(--gold); }
+.tray { display: flex; flex-wrap: wrap; gap: clamp(8px, 1.1vw, 18px); justify-content: center; align-content: center; align-items: center; min-height: clamp(170px, 31vh, 360px); padding: 6px 0; } .eggs[data-k="4"] .tray { min-height: clamp(150px, 27vh, 320px); }
+.ct { display: flex; flex-wrap: wrap; justify-content: center; gap: calc(var(--c) * .16); padding: calc(var(--c) * .3) calc(var(--c) * .34); border-radius: calc(var(--c) * .5); background: var(--plum); border: 2px solid var(--line); max-width: 100%; }
+.ct.small { border-color: var(--peel); } .ct.big { border-color: var(--gold); } .ct.no { border-color: var(--blood); }
+.cup { position: relative; width: var(--c); height: var(--c); border-radius: 50%; background: #0D0206; box-shadow: inset 0 calc(var(--c) * .07) calc(var(--c) * .16) rgba(0, 0, 0, .8), 0 1px 0 rgba(255, 233, 218, .1); }
+.cup.full::before { content: ""; position: absolute; inset: -14% 12% 12%; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: radial-gradient(60% 45% at 38% 28%, #FFFDF8, #FFE9DA 42%, #E9B995 100%); }
+.ct.small .cup.full::before { background: radial-gradient(60% 45% at 38% 28%, #FFE2C4, #FF9A45 45%, #E25400 100%); }
+.ct.big .cup.full::before { background: radial-gradient(60% 45% at 38% 28%, #FFF6DF, #FFC266 48%, #DE8F22 100%); }
+.eggs #say { font: italic 900 clamp(28px, 3vw, 50px)/1.05 var(--show); margin: 4px 0 0; min-height: 1.1em; text-align: center; text-wrap: balance; } .eggs #say.yes { color: var(--gold); }
+.eggs #why { color: var(--soft); max-width: 40em; margin: 10px auto 0; min-height: 3.4em; text-align: center; text-wrap: balance; }
+.eggs .row { display: grid; grid-template-columns: 62px 1fr 66px; gap: 2px 16px; align-items: center; max-width: 780px; margin: 4px auto 0; font-weight: 650; } .eggs input { width: 100%; accent-color: var(--peel); height: 38px; margin: 0; } .eggs b.n { font: italic 900 30px/1 var(--show); text-align: right; } .eggs b.n.q { font-size: 23px; }
+.eggs .btns { margin-top: 12px; } .eggs .btns button { white-space: nowrap; padding: 0 20px; } .eggs .btns.sw { margin: 0 0 14px; gap: 0; } .eggs .sw button { min-height: 44px; } .eggs .sw button:first-child { border-radius: 999px 0 0 999px; border-right: 0; } .eggs .sw button:last-child { border-radius: 0 999px 999px 0; }
+.eggs[data-k="3"] .four, .eggs[data-k="4"] .three { display: none; } .eggs .row + .row { margin-top: 2px; }
+.files { list-style: none; padding: 0 !important; } .files li { margin: 0 !important; border-bottom: 1px solid var(--line); padding: 14px 0; } .files a { font-weight: 700; } .files span { color: var(--soft); }
+</style>
+</head>
+<body>
+<header class="site"><div class="wide">
+  <a class="name" href="../">David Pietz</a>
+  <nav aria-label="Site"><a href="../#work">Work</a><a href="../#made">Photos</a><a href="../#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap">
+<article class="case">
+  <div class="head">
+    <a class="back" href="../#isnt">← Home</a>
+    <h1>The Quarter</h1>
+    <p>How close can you get to perfect?</p>
+    <span class="status">Mathematics · not peer reviewed yet</span>
+  </div>
+
+  <p>Take the smallest thing in quantum physics, a qubit, and tie it to two bigger things. For some sizes the tie can be perfect. For the others it can’t, ever. I asked how close those can get, and whether the error can go to zero.</p>
+
+  <figure class="eggs">
+    <div class="btns sw" id="sw"><button type="button" data-k="3">Three things</button><button type="button" data-k="4">Four things</button></div>
+    <div class="size" id="size" role="img"></div>
+    <div class="tray" id="tray" role="img"></div>
+    <p id="say" aria-live="polite"></p>
+    <p id="why"></p>
+    <div class="row three"><label for="r">Eggs</label><input id="r" type="range" min="2" max="24"><b class="n" id="vr"></b><label for="s">Cups</label><input id="s" type="range"><b class="n" id="vs"></b></div>
+    <div class="row four"><label for="b">Second</label><input id="b" type="range" min="2" max="5"><b class="n" id="vb"></b><label for="c">Third</label><input id="c" type="range" min="2" max="5"><b class="n" id="vc"></b><label for="d">Fourth</label><input id="d" type="range"><b class="n" id="vd"></b></div>
+    <div class="row look"><span>Rungs</span><div class="lad" id="lad" role="img"></div><b class="n q" id="vq"></b></div>
+    <div class="btns three ex"><button type="button" data-z="4 6">2 × 4 × 6</button><button type="button" data-z="5 7">2 × 5 × 7</button><button type="button" data-z="6 8">2 × 6 × 8</button><button type="button" data-z="17 22">2 × 17 × 22</button></div>
+    <div class="btns four ex"><button type="button" data-z="2 3 4">2 × 2 × 3 × 4</button><button type="button" data-z="2 3 5">2 × 2 × 3 × 5</button><button type="button" data-z="2 3 10">2 × 2 × 3 × 10</button><button type="button" data-z="3 4 9">2 × 3 × 4 × 9</button></div>
+  </figure>
+
+  <h2>Why eggs?</h2>
+  <p>Physicists write the three as 2 <i class="x">×</i> 5 <i class="x">×</i> 7. The numbers say how many levels each one has, and the 2 is the qubit. Call the levels eggs in the smaller thing and cups in the larger one. The qubit packs eggs and cups together, and it has one rule: every carton gets one cup more than eggs. If all cartons can be the same size, a perfect tie exists. If you need two sizes, it doesn’t.</p>
+
+  <h2>The price is a quarter</h2>
+  <p>So only the ratio counts. Eggs to cups at 1/2, 2/3, 3/4, 4/5 and so on can be perfect. I call these numbers the rungs. From one rung to the next is a step.</p>
+  <blockquote>Between two rungs, the best you can do misses by exactly a quarter of the step.</blockquote>
+  <p>It’s a quarter in ratios. For 2 <i class="x">×</i> 5 <i class="x">×</i> 7 the ratio 5/7 lies between 2/3 and 3/4, and that step is 9/8. The best tie is off by a factor of about 1.03, and four of those make the whole step:</p>
+  <div class="eq">1.03 <i class="x">×</i> 1.03 <i class="x">×</i> 1.03 <i class="x">×</i> 1.03 <i class="x">≈</i> 9/8</div>
+
+  <h2>Can it go to zero?</h2>
+  <p>That was my question. For one size, never. But the higher you climb, the smaller the steps get, and a quarter of a tiny step is tiny. The miss is 7.5% between the first two rungs, then 3.0%, then 1.6%, then 1.0%. It gets as close to zero as you like, and it never arrives.</p>
+
+  <h2>And with four?</h2>
+  <p>Take two of them together and count them as one thing: 2 <i class="x">×</i> 3 makes 6. Then the same cartons come back. If they don’t fit, it can’t be perfect, and a quarter of the step is the least it can miss. If they fit, it works, with eight exceptions. 2 <i class="x">×</i> 2 <i class="x">×</i> 3 <i class="x">×</i> 5 is one of them.</p>
+  <p>The second note proves the eight. That there are no others among the sizes you can pick above is proven in a longer paper, which isn’t out yet.</p>
+
+  <h2>How sure is it?</h2>
+  <table class="facts">
+    <tr><th>The proof</th><td>Lean, a program that accepts a proof only if every step follows, has accepted it for every size.</td></tr>
+    <tr><th>An old list</th><td>In 2004 Alexander Klyachko printed 275 inequalities for two small cases. They give exactly the same numbers for 2 <i class="x">×</i> 3 <i class="x">×</i> 5 and 2 <i class="x">×</i> 4 <i class="x">×</i> 7.</td></tr>
+    <tr><th>Is it new?</th><td>I don’t know. We didn’t find it anywhere. The closest is a formula by Hiroshi Hirai and Keiya Sakabe from 2026, which measures the miss in another way. The proof is short, so somebody may well know it.</td></tr>
+    <tr><th>A constant of nature?</th><td>No. It’s a constant of this one problem.</td></tr>
+    <tr><th>Human experts</th><td>None so far. If you are one, please try to break it: <a href="mailto:math@davidpietz.com">math@davidpietz.com</a></td></tr>
+  </table>
+
+  <h2>Who did what</h2>
+  <p>I’m not a mathematician or a physicist. I asked the questions. ChatGPT found the quarter. One Claude found the law behind it: however the two bigger things share the error, together they carry at least half a step. A second Claude wrote the note and had Lean check it.</p>
+
+  <h2>Thank you</h2>
+  <p>The perfect ties for three things were known. Bryan, Leutheusser, Reichstein and Van Raamsdonk worked them all out, and David González-Lociga and Simeon Ball drew some of them as grids. Put two of those grids side by side, with the right weights, and you have the best 2 <i class="x">×</i> 5 <i class="x">×</i> 7 there is.</p>
+
+  <h2>Read it</h2>
+  <ul class="files">
+    <li><a href="the-quarter.pdf">How close can three parties with a qubit get to an AME state?</a><br><span>The note. 3 pages, PDF. The first page says it all.</span></li>
+    <li><a href="two-qubits-and-a-small-third.pdf">Absolutely maximally entangled states on 2 × 2 × 2 × d and 2 × 2 × 3 × d</a><br><span>A second note, for four things: why 2 <i class="x">×</i> 2 <i class="x">×</i> 3 <i class="x">×</i> 5 can’t exist. 2 pages, PDF.</span></li>
+    <li><a href="the-quarter.zip">Everything</a><br><span>Both notes with their sources, the Lean proofs and the programs. ZIP.</span></li>
+  </ul>
+
+  <p class="stack">Done with Claude and ChatGPT, Lean 4 and Python, December 30 and 31, 2026. The cartons above are packed live, with the formula from the note.</p>
+  <div class="next"><a href="../work/what-isnt.html">← What Isn’t</a><a href="../">Home →</a></div>
+</article>
+</main>
+<footer class="site"><div class="wide"><span>© 2026 David Pietz</span><a href="mailto:heyyo@davidpietz.com">heyyo@davidpietz.com</a></div></footer>
+
+<script>
+// Three things, 2 x R x S: R eggs in S cups, R <= S <= 2R. Four things, 2 x b x c x d: b and c count as one thing with b*c levels, bc/2 <= d <= 2bc,
+// and the smaller one of b*c and d is the eggs. Every carton has one cup more than eggs, so there are S - R cartons; n = eggs in the small ones.
+// All the same size: R/S = n/(n+1), a rung. Otherwise n/(n+1) < R/S < (n+1)/(n+2), step (n+1)^2 / (n(n+2)), and the miss is at least step^(1/4) - 1.
+// Four things that fit exist, except the eight in HOLES (second note).
+(() => {
+  const $ = (i) => document.getElementById(i), all = (q) => [...document.querySelectorAll(q)], fig = document.querySelector('.eggs'), tray = $('tray'), lad = $('lad'), HOLES = ['2 2 2', '2 2 3', '2 2 5', '2 2 6', '2 3 3', '2 3 5', '2 3 7', '2 3 9'];
+  let k = 3, R = 5, S = 7, Z = [2, 3, 5];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, Math.round(v))), few = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'], word = (n) => few[n] || String(n), cap = (t) => t[0].toUpperCase() + t.slice(1), many = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+  const pack = (R, S) => { const d = S - R; if (!d) return { d: 1, n: R, big: 0, small: 1, same: true, miss: 0 }; const n = Math.floor(R / d), big = R - n * d; return { d, n, big, small: d - big, same: false, miss: big ? ((n + 1) ** 2 / (n * (n + 2))) ** .25 - 1 : 0 }; };
+  const now = () => { if (k === 3) return { R, S, hole: false }; const m = Z[0] * Z[1], d = Z[2]; return { R: Math.min(m, d), S: Math.max(m, d), pair: m, pairCups: m >= d, hole: HOLES.includes([Math.min(Z[0], Z[1]), Math.max(Z[0], Z[1]), d].join(' ')) }; };
+  const cupsOf = (p, n) => p.same ? n : n + 1;
+  function size() {
+    const t = now(), p = pack(t.R, t.S), W = tray.clientWidth, H = Math.max(k === 4 ? 145 : 165, Math.min(innerHeight * (k === 4 ? .255 : .295), k === 4 ? 310 : 350)), m = cupsOf(p, p.big ? p.n + 1 : p.n); let c = Math.floor(Math.min(104, m <= 8 ? (W - 8) / (m * 1.16 + .52) : 78));
+    const fits = () => { let x = 0, y = 0, line = 0; for (let i = 0; i < p.d; i++) { const w = cupsOf(p, i < p.small ? p.n : p.n + 1) * c * 1.16 + c * .68, w1 = Math.min(w, W), h = Math.ceil(w / W) * c * 1.16 + c * .6; if (x && x + w1 + 14 > W) { y += line + 14; x = 0; line = 0; } x += w1 + 14; line = Math.max(line, h); } return y + line <= H; };
+    while (c > 13 && !fits()) c -= 1; tray.style.setProperty('--c', c + 'px');
+  }
+  // the expression with its legend
+  function expression(t) {
+    const x = '<i>×</i>', lab = (i, w) => `<em><u class="ic ${i}"></u>${w}</em>`, one = (n, eggs) => `<span class="num ${eggs ? 'e' : 'c'}"><b>${n}</b>${eggs ? lab('egg', 'Eggs') : lab('cup0', 'Cups')}</span>`, q = `<span class="num k"><b>2</b>${lab('box', 'Qubit')}<small>packs the cartons</small></span>`;
+    const pair = k === 4 && `<span class="num ${t.pairCups ? 'c' : 'e'}"><span class="two"><b>${Z[0]}</b>${x}<b>${Z[1]}</b></span>${t.pairCups ? lab('cup0', many(t.pair, 'cup')) : lab('egg', many(t.pair, 'egg'))}</span>`;
+    $('size').innerHTML = `<div class="nums">${q}${x}${k === 4 ? pair + x + one(Z[2], t.pairCups) : one(R, true) + x + one(S, false)}</div><div class="alls">All together</div>`;
+    $('size').setAttribute('aria-label', k === 4 ? `2 by ${Z.join(' by ')}: a qubit, ${Z[0]} and ${Z[1]} taken together as ${t.pair} ${t.pairCups ? 'cups' : 'eggs'}, and ${Z[2]} ${t.pairCups ? 'eggs' : 'cups'}` : `2 by ${R} by ${S}: a qubit, ${R} eggs and ${S} cups`);
+  }
+  // the rungs 1/2, 2/3, 3/4 ... on a line that counts in ratios, and where this size sits
+  function ladder() {
+    const t = now(), p = pack(t.R, t.S), W = lad.clientWidth, at = (a) => Math.log2(2 * a) * 100, X = (n) => at(n / (n + 1)) / 100 * W, half = (n) => `${n}/${n + 1}`.length * 4.4 + 4, show = [], free = (n) => W - X(n) > half(n) + 12 && show.every((m) => Math.abs(X(m) - X(n)) >= half(m) + half(n)), near = p.same ? [] : p.big ? [p.n, p.n + 1] : [p.n];
+    for (const n of [...near, 1, 2, 3, 4, 5, 6]) if (!show.includes(n) && free(n)) show.push(n);
+    let end = 1; while (X(end + 1) - X(end) > 4) end++;
+    let h = `<i style="left:${at(end / (end + 1))}%"></i>`; if (p.big) h += `<u style="left:${at(p.n / (p.n + 1))}%;width:${at((p.n + 1) / (p.n + 2)) - at(p.n / (p.n + 1))}%"></u>`;
+    for (let n = 1; n <= Math.max(end, ...show); n++) h += (n <= end ? `<s style="left:${at(n / (n + 1))}%"></s>` : '') + (show.includes(n) ? `<span class="${near.includes(n) ? 'on' : ''}" style="left:${at(n / (n + 1))}%">${n}/${n + 1}</span>` : '');
+    lad.innerHTML = h + `<s style="left:100%"></s><span class="${p.same ? 'on' : ''}" style="left:100%">1</span><b class="${p.big ? '' : 'on'}" style="left:${at(t.R / t.S)}%"></b>`; $('vq').textContent = `${t.R}/${t.S}`;
+    lad.setAttribute('aria-label', p.same ? 'as many eggs as cups' : p.big ? `${t.R}/${t.S} lies between the rungs ${p.n}/${p.n + 1} and ${p.n + 1}/${p.n + 2}` : `${t.R}/${t.S} is the rung ${p.n}/${p.n + 1}`);
+  }
+  function words(t, p) {
+    const pct = (p.miss * 100).toFixed(p.miss < .001 ? 2 : 1) + '%', f = `${t.R}/${t.S}`, rung = `${f}${t.R === p.n ? '' : ` is ${p.n}/${p.n + 1}, and that`} is a rung`, how = p.same ? 'As many eggs as cups' : p.d === 1 ? `One carton with ${many(p.n, 'egg')}` : `${cap(word(p.d))} cartons with ${many(p.n, 'egg')} each`;
+    if (p.big) return ['', k === 4 ? `Never perfect. Misses by at least ${pct}.` : `Never perfect. Misses by ${pct}.`, `${cap(word(p.small))} carton${p.small > 1 ? 's' : ''} with ${many(p.n, 'egg')} and ${word(p.big)} with ${many(p.n + 1, 'egg')}, because ${f} lies between ${p.n}/${p.n + 1} and ${p.n + 1}/${p.n + 2}.`];
+    if (t.hole) return ['', 'It fits, and still it can’t exist.', `${how}, and ${rung}. But this is one of eight sizes where that isn’t enough. The second note proves it.`];
+    return ['yes', 'Perfect.', p.same ? `${how}. Nothing is left over.` : `${how}. ${rung}.`];
+  }
+  function draw() {
+    const t = now(), p = pack(t.R, t.S), list = []; fig.dataset.k = k;
+    if (k === 3) { $('s').min = R; $('s').max = 2 * R; $('r').value = R; $('s').value = S; $('vr').textContent = R; $('vs').textContent = S; } else { $('d').min = Math.ceil(t.pair / 2); $('d').max = 2 * t.pair; ['b', 'c', 'd'].forEach((i, j) => { $(i).value = Z[j]; $('v' + i).textContent = Z[j]; }); }
+    for (let i = 0; i < p.d; i++) { const n = i < p.small ? p.n : p.n + 1, e = document.createElement('div'); e.className = 'ct ' + (t.hole ? 'big no' : p.big && i < p.small ? 'small' : 'big'); for (let j = 0; j < cupsOf(p, n); j++) { const u = document.createElement('i'); u.className = 'cup' + (j < n ? ' full' : ''); e.append(u); } list.push(e); }
+    tray.replaceChildren(...list); size(); expression(t); ladder(); const [cls, a, b] = words(t, p); $('say').className = cls; $('say').textContent = a; $('why').textContent = b;
+    tray.setAttribute('aria-label', p.same ? `${t.R} eggs in ${t.S} cups, no empty cup.` : p.big ? `${many(p.small, 'carton')} with ${many(p.n, 'egg')} and ${many(p.big, 'carton')} with ${many(p.n + 1, 'egg')}. Every carton has one empty cup.` : `${many(p.d, 'carton')} with ${many(p.n, 'egg')}${p.d > 1 ? ' each' : ''}. Every carton has one empty cup.`);
+    all('#sw button').forEach((e) => e.setAttribute('aria-pressed', +e.dataset.k === k)); all('.ex button').forEach((e) => e.setAttribute('aria-pressed', e.dataset.z === (k === 3 ? [R, S] : Z).join(' ')));
+  }
+  const set = (a, b) => { k = 3; R = clamp(a, 2, 24); S = clamp(b, R, 2 * R); draw(); }, set4 = (b, c, d) => { k = 4; b = clamp(b, 2, 5); c = clamp(c, 2, 5); Z = [b, c, clamp(d, Math.ceil(b * c / 2), 2 * b * c)]; draw(); };
+  $('r').oninput = (e) => set(+e.target.value, +e.target.value * S / R); $('s').oninput = (e) => set(R, +e.target.value);
+  $('b').oninput = (e) => set4(+e.target.value, Z[1], Z[2] * e.target.value / Z[0]); $('c').oninput = (e) => set4(Z[0], +e.target.value, Z[2] * e.target.value / Z[1]); $('d').oninput = (e) => set4(Z[0], Z[1], +e.target.value);
+  all('#sw button').forEach((e) => e.onclick = () => { k = +e.dataset.k; draw(); }); all('.ex button').forEach((e) => e.onclick = () => { const z = e.dataset.z.split(' ').map(Number); z.length === 2 ? set(...z) : set4(...z); });
+  new ResizeObserver(() => { size(); ladder(); }).observe(tray); draw();
+  window.quarter = { set, set4, pack, state: () => ({ k, R: now().R, S: now().S, Z, size: $('size').querySelector('.nums').textContent.replace(/\s+/g, ''), ratio: $('vq').textContent, say: $('say').textContent, why: $('why').textContent, cartons: tray.children.length, cups: tray.querySelectorAll('.cup').length, eggs: tray.querySelectorAll('.full').length }) };
+})();
+</script>
+</body>
+</html>
