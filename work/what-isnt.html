@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Isn’t · David Pietz</title>
+<meta name="theme-color" content="#FF6A00">
+<meta name="description" content="I asked why an orange holds together. A day later, three AI systems and I had a theorem about entanglement.">
+<meta property="og:title" content="What Isn’t">
+<meta property="og:description" content="I asked why an orange holds together. A day later, three AI systems and I had a theorem about entanglement.">
+<meta property="og:image" content="https://davidpietz.com/img/pyramid.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="site"><div class="wide">
+  <a class="name" href="../">David Pietz</a>
+  <nav aria-label="Site"><a href="../#work">Work</a><a href="../#made">Photos</a><a href="../#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap">
+<article class="case">
+  <div class="head">
+    <a class="back" href="../#isnt">← Home</a>
+    <h1>What Isn<i class="ap">’</i>t</h1>
+    <p>It started with an orange.</p>
+    <span class="status">Mathematics · not peer reviewed yet</span>
+  </div>
+
+  <p>Why does an orange hold itself together? I asked an AI that question one evening and kept asking why, all the way down. The next day, three AI systems and I had a theorem.</p>
+
+  <figure class="knot">
+    <canvas id="c" tabindex="0" role="img" aria-label="A big knot, cut into the small knots it is made of"></canvas>
+    <p id="say" aria-live="polite"></p>
+    <p id="why"></p>
+    <div class="row"><label for="b">Size one</label><input id="b" type="range" min="5" max="160"><b class="n" id="vb"></b><label for="d">Size two</label><input id="d" type="range" min="5" max="160"><b class="n" id="vd"></b><label for="e">Size three</label><input id="e" type="range" min="5" max="160"><b class="n" id="ve"></b></div>
+    <div class="btns"><button id="cut">Cut in half</button><button id="all">All the way</button><button id="new">Start over</button></div>
+  </figure>
+
+  <h2>What is a perfect knot?</h2>
+  <p>Share a secret between three friends so that any one of them alone knows nothing, not even a hint, and any two of them together know all of it. The secret isn't <em>in</em> anybody. It's only <em>between</em> them.</p>
+  <p>Quantum physics allows that. Physicists call it an absolutely maximally entangled state. The smallest possible thing, a qubit, is tied to three others. The question is simple to ask: for which sizes of the three can it be done?</p>
+
+  <h2>Every size</h2>
+  <blockquote>Take any three sizes from 5 up. If the biggest is at most twice the smallest, the knot always exists.</blockquote>
+  <p>The proof is one step that repeats. Cut all three in half. Of the eight corners, keep four, chosen so that no two of them share more than one side. Each corner is a smaller knot of the same kind, and the four together make the big one:</p>
+  <div class="eq">big knot = ½ (small + small + small + small)</div>
+  <p>Keep cutting until you reach one of 371 small cases, and those are settled one by one. What you get on the way is a famous fractal, the Sierpinski pyramid. Nobody put it there. It's what the proof looks like.</p>
+
+  <h2>The four that aren<i class="ap">’</i>t</h2>
+  <p>A hole is a size that passes every known test and still can’t exist. So far there are four, plus their mirror images.</p>
+  <div class="holes4">
+    <div><b>2<i class="x">×</i>2<i class="x">×</i>2<i class="x">×</i>3</b><span>misses by 6</span></div>
+    <div><b>2<i class="x">×</i>2<i class="x">×</i>2<i class="x">×</i>2</b><span>misses by 2</span></div>
+    <div><b>2<i class="x">×</i>2<i class="x">×</i>3<i class="x">×</i>3</b><span>misses by 3/2</span></div>
+    <div><b>2<i class="x">×</i>2<i class="x">×</i>3<i class="x">×</i>5</b><span>misses by 3/10</span></div>
+  </div>
+  <p>One short formula explains the first three. The last one nearly exists, and the closest you can get has the symmetry of a cube. Its 3/10 is measured, not proven yet.</p>
+  <p>Are there more? We tried 352 more sizes that the known rule allows, and every one of them worked. So maybe these four are all there is. That’s a guess, and we’re working on it.</p>
+
+  <h2>Some magic squares are knots</h2>
+  <p>Every row and every column of this square adds up to 0, and no number shares a row or a column with the next one. That’s all it takes to make a knot. There’s a formula for every odd size from 5 up.</p>
+  <figure><div class="magic"><div class="in"><div class="sq" id="sq" role="img"></div></div><div class="btns" id="szs"><button type="button" data-n="5">5×5</button><button type="button" data-n="7">7×7</button><button type="button" data-n="9">9×9</button><button type="button" data-n="11">11×11</button></div></div></figure>
+
+  <h2>What else came out</h2>
+  <ul>
+    <li><b>A table without gaps.</b> For all sizes up to 7: 40 of the 56 knots exist, and 16 can't.</li>
+    <li><b>An endless family in one formula.</b> With two equal sizes c and a third size b, the knot exists whenever 2b ≤ c². There are exactly two exceptions.</li>
+    <li><b>A limit for the impossible ones.</b> When a simpler knot of three can't be perfect, there is an exact line for how close it can get. Plotted, that line is a row of half circles.</li>
+  </ul>
+
+  <h2>Who did what</h2>
+  <p>I'm not a mathematician. I asked the questions, picked what to chase, and carried ideas from one AI to the next. The AI systems did the math: one Claude wrote the proofs, ChatGPT contributed ideas and checks, and a second Claude tried to break everything with its own code.</p>
+  <p>The turning point was a handoff. ChatGPT found one knot that needed only 16 terms. I took it to the second Claude, who saw that it was really a single line. The first Claude saw that the line works for infinitely many sizes. It worked because somebody carried it from one to the next.</p>
+
+  <h2>How sure is it?</h2>
+  <table class="facts">
+    <tr><th>The table</th><td>Rebuilt from scratch by two other AI sessions. They found no wrong result, and nine sloppy sentences, now fixed.</td></tr>
+    <tr><th>The family and the limit</th><td>Proven twice. The second proof of the limit was made without seeing the first.</td></tr>
+    <tr><th>Every size</th><td>Proven, then checked again by a second AI: the proof by hand, and all the small cases with its own code.</td></tr>
+    <tr><th>The four holes</th><td>That these four can’t exist is proven. That there are no others is a guess.</td></tr>
+    <tr><th>Is it new?</th><td>We found no earlier source for the family, the limit, every size or the magic squares. That isn’t the same as knowing.</td></tr>
+    <tr><th>Human experts</th><td>None so far. If you are one, please try to break it.</td></tr>
+  </table>
+
+  <h2>Thank you</h2>
+  <p>Felix Huber keeps the public <a href="https://huberfe.github.io/quantum-code-bounds/ame_mixed.html">table of these states</a> that we started from.</p>
+
+  <p class="stack">Done with Claude and ChatGPT, Python and exact arithmetic, December 30, 2026. The pyramid above is drawn live from the proof.</p>
+  <div class="next"><a href="companion-robot.html">← A robot designed as code</a><a href="../">Home →</a></div>
+</article>
+</main>
+<footer class="site"><div class="wide"><span>© 2026 David Pietz</span><a href="mailto:hello@davidpietz.com">hello@davidpietz.com</a></div></footer>
+<script>
+// Gluing: cut each of the three into two halves; of the 8 corners keep 111, 122, 212, 221. Two kept corners never share two sides, so nothing gets in the way. Repeat until every size is at most 10: those are proven one by one or by formula.
+(() => {
+  const $ = (i) => document.getElementById(i), cv = $('c'), g = cv.getContext('2d'), still = matchMedia('(prefers-reduced-motion:reduce)').matches; let N = [64, 80, 96], lvl = 3, B = [], ry = .62, rx = -.42, W, H, grab = null, t0 = 0, idle = 0;
+  const good = () => Math.max(...N) <= 2 * Math.min(...N) + 2, base = (s) => Math.min(...s) <= 10;
+  function cut(list) { const o = []; let any = false; for (const q of list) { if (base(q.s)) { o.push(q); continue; } any = true; const h = q.s.map((v) => [Math.ceil(v / 2), Math.floor(v / 2)]); for (const k of [[0, 0, 0], [0, 1, 1], [1, 0, 1], [1, 1, 0]]) o.push({ s: k.map((j, i) => h[i][j]), at: k.map((j, i) => q.at[i] + (j ? h[i][0] : 0)) }); } return [o, any]; }
+  const levels = () => { let l = 0, x = [{ s: N, at: [0, 0, 0] }], a; for (; ;) { [x, a] = cut(x); if (!a) return l; l++; } };
+  function build() { B = [{ s: N, at: [0, 0, 0] }]; if (good()) for (let i = 0; i < lvl; i++) B = cut(B)[0]; words(); draw(); }
+  function words() {
+    ['b', 'd', 'e'].forEach((i, k) => { $(i).value = N[k]; $('v' + i).textContent = N[k]; }); const ok = good(), n = levels(), end = lvl >= n; $('say').className = ok ? 'yes' : 'no'; $('say').textContent = ok ? (lvl && end ? `It exists. ${B.length} small knots, all of them known.` : 'It exists.') : 'Not covered. The biggest is more than twice the smallest.'; $('cut').disabled = $('all').disabled = !ok || end; $('new').disabled = !lvl;
+    $('why').textContent = !ok ? 'It may still exist. This proof just doesn\'t reach it.' : lvl === 0 ? 'Cut all three in half. That makes eight corners.' : end ? 'Every block here is a knot we already have. Glue them back together and you get the big one.' : `Four of the eight corners stay, and each one is a smaller knot of the same kind. No two of them share more than one side, so they don't get in each other's way. Now do it again.`; }
+  function size() { const d = Math.min(2, devicePixelRatio || 1); W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * d); cv.height = Math.round(H * d); g.setTransform(d, 0, 0, d, 0, 0); }
+  function draw() {
+    g.clearRect(0, 0, W, H); const m = Math.max(...N), k = Math.min(W, H) * .66 / m, cy = Math.cos(ry), sy = Math.sin(ry), cx = Math.cos(rx), sx = Math.sin(rx), P = (x, y, z) => { x -= N[0] / 2; y -= N[1] / 2; z -= N[2] / 2; const X = x * cy + z * sy, Z = -x * sy + z * cy, Y = y * cx - Z * sx, D = y * sx + Z * cx, f = 1 / (1 + D / (m * 5)); return [W / 2 + X * k * f, H / 2 - Y * k * f, D]; };
+    const F = [], gap = lvl ? .03 : 0, lx = .42, ly = .8, lz = -.43; for (const q of B) { const a = q.at.map((v, i) => v + q.s[i] * gap), e = q.at.map((v, i) => v + q.s[i] * (1 - gap)), v = []; for (let i = 0; i < 8; i++) v.push(P(i & 1 ? e[0] : a[0], i & 2 ? e[1] : a[1], i & 4 ? e[2] : a[2]));
+      for (const [n, id] of [[[1, 0, 0], [1, 3, 7, 5]], [[-1, 0, 0], [0, 4, 6, 2]], [[0, 1, 0], [2, 6, 7, 3]], [[0, -1, 0], [0, 1, 5, 4]], [[0, 0, 1], [4, 5, 7, 6]], [[0, 0, -1], [0, 2, 3, 1]]]) { const p = id.map((i) => v[i]), ar = (p[1][0] - p[0][0]) * (p[2][1] - p[0][1]) - (p[1][1] - p[0][1]) * (p[2][0] - p[0][0]); if (ar <= 0) continue; const X = n[0] * cy + n[2] * sy, Z = -n[0] * sy + n[2] * cy, Y = n[1] * cx - Z * sx, D = n[1] * sx + Z * cx; F.push([p, (p[0][2] + p[1][2] + p[2][2] + p[3][2]) / 4, Math.max(0, X * lx * -1 + Y * ly + D * lz), (q.at[1] + q.s[1] / 2) / N[1]]); } }
+    F.sort((a, b) => b[1] - a[1]); g.lineJoin = 'round'; g.lineWidth = lvl ? Math.max(.5, 1.6 - lvl * .25) : 2; const lo = [222, 22, 44], mi = [255, 106, 8], hi = [255, 200, 98], mx = (a, b, t) => a.map((v, i) => v + (b[i] - v) * t); for (const [p, z, l, h] of F) { const far = 1 - Math.max(0, z / m + .5) * .26, q = Math.min(1, (.3 + .84 * l) * far), k = h < .5 ? mx(lo, mi, h * 2) : mx(mi, hi, h * 2 - 1), c = `rgb(${Math.round(k[0] * Math.min(1, q * 1.06))},${Math.round(k[1] * q ** 1.25)},${Math.round(k[2] * q ** 1.25)})`; g.fillStyle = c; g.strokeStyle = lvl ? c : '#f0b878'; g.beginPath(); p.forEach((s, i) => i ? g.lineTo(s[0], s[1]) : g.moveTo(s[0], s[1])); g.closePath(); g.fill(); g.stroke(); } }
+  const set = (i, v) => { N[i] = v; lvl = 0; build(); }; $('b').oninput = (e) => set(0, +e.target.value); $('d').oninput = (e) => set(1, +e.target.value); $('e').oninput = (e) => set(2, +e.target.value); $('cut').onclick = () => { lvl++; build(); }; $('all').onclick = () => { const n = levels(), go = () => { if (lvl < n) { lvl++; build(); if (lvl < n) setTimeout(go, still ? 0 : 650); } }; go(); }; $('new').onclick = () => { lvl = 0; build(); };
+  cv.onpointerdown = (e) => { grab = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); }; cv.onpointermove = (e) => { if (!grab) return; ry += (e.clientX - grab[0]) * .008; rx = Math.max(-1.5, Math.min(1.5, rx - (e.clientY - grab[1]) * .008)); grab = [e.clientX, e.clientY]; idle = performance.now(); draw(); }; cv.onpointerup = cv.onpointercancel = () => { grab = null; }; cv.onkeydown = (e) => { const m = { ArrowLeft: [-.1, 0], ArrowRight: [.1, 0], ArrowUp: [0, -.1], ArrowDown: [0, .1] }[e.key]; if (m) { e.preventDefault(); ry += m[0]; rx = Math.max(-1.5, Math.min(1.5, rx + m[1])); idle = performance.now(); draw(); } };
+  function turn(t) { const dt = Math.min(60, t - t0); t0 = t; if (!grab && t - idle > 2500 && !document.hidden) { ry += dt * .00016; draw(); } requestAnimationFrame(turn); }
+  new ResizeObserver(() => { size(); draw(); }).observe(cv); size(); build(); if (!still) requestAnimationFrame(turn); window.every = { state: () => ({ N, lvl, n: B.length, say: $('say').textContent, levels: levels() }), set: (a, l) => { N = a; lvl = l; build(); }, B: () => B, view: (a, b) => { ry = a; rx = b; idle = 1e12; draw(); } };
+})();
+</script>
+<script>
+// The magic squares: n = 5, 7, 9 ... ; cell (r, s) = n * ((r + s) / 2 mod n) + (s - r mod n) - (n*n - 1) / 2
+(() => {
+  const q = document.getElementById('sq'), bs = [...document.querySelectorAll('#szs button')], mod = (a, n) => ((a % n) + n) % n;
+  const show = (n) => {
+    const h = (n + 1) / 2, m = (n * n - 1) / 2; q.style.gridTemplateColumns = `repeat(${n}, 1fr)`; q.style.gap = n > 7 ? '3px' : '5px'; q.style.setProperty('--f', (n > 7 ? 34 : 40) / n);
+    q.replaceChildren(...Array.from({ length: n * n }, (_, i) => { const r = Math.floor(i / n), s = i % n, v = n * mod((r + s) * h, n) + mod(s - r, n) - m, t = Math.abs(v) / m, e = document.createElement('span'); if (v < 0) e.append(Object.assign(document.createElement('i'), { textContent: '−' })); e.append(Math.abs(v)); e.style.display = 'flex'; e.style.alignItems = e.style.justifyContent = 'center'; e.style.background = `color-mix(in oklab, ${v < 0 ? '#D8122F' : '#FFB23E'} ${Math.round(12 + t * 88)}%, #2B0A17)`; e.style.color = v > 0 && t > .42 ? '#2A0610' : '#FFE9DA'; return e; }));
+    q.setAttribute('aria-label', `A ${n} by ${n} square with the numbers from minus ${m} to ${m}. Every row and column adds up to 0.`); bs.forEach((b) => b.setAttribute('aria-pressed', +b.dataset.n === n));
+  };
+  bs.forEach((b) => b.addEventListener('click', () => show(+b.dataset.n))); show(5);
+})();
+</script>
+</body>
+</html>

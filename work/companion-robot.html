@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A robot designed as code · David Pietz</title>
+<meta name="theme-color" content="#FF6A00">
+<meta name="description" content="A 757-part companion robot designed in CadQuery, with every bought part checked against its maker's page by parallel AI agents.">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="site"><div class="wide">
+  <a class="name" href="../">David Pietz</a>
+  <nav aria-label="Site"><a href="../#work">Work</a><a href="../#made">Photos</a><a href="../#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap">
+<article class="case">
+  <div class="head">
+  <a class="back" href="../#work">← All work</a>
+  <div><span class="status">Design and parts verification · in progress</span></div>
+  <h1>A companion robot, designed as code</h1>
+  </div>
+  <figure class="stand">
+    <img src="../img/robot.webp" alt="The robot from the front: a white dome with one big camera eye, two orange ears, three wheels with black rollers" width="1421" height="1217">
+    <img src="../img/robot-up.webp" alt="The same robot with its hat up and a small camera on a mast" width="1487" height="1269" loading="lazy">
+    <figcaption>The 3D model. On the right, hat up and periscope out.</figcaption>
+  </figure>
+
+  <p>The goal was a physical body for a long-running AI agent: a small rolling robot, about 14 inches across, safe around kids and cats, cute above all, built to go on stream. It's designed entirely in code, so every part, fit and motion can be checked by a program rather than by eye.</p>
+  <p>The agent is Coco. You can meet her at <a href="https://seencoco.com">seencoco.com</a>.</p>
+
+  <h2>At a glance</h2>
+  <table class="facts">
+    <tr><th>Parts</th><td>757 in the "sensible" build, modeled in CadQuery with a three.js viewer</td></tr>
+    <tr><th>Bill of materials</th><td>208 bought lines (about $6,658) or 211 for the "pro" build (about $11,359)</td></tr>
+    <tr><th>Part check</th><td>246 lines checked against makers' pages: 94 real, 80 real with caveats, 36 custom, 31 unverified, 5 wrong</td></tr>
+    <tr><th>Brain v0</th><td>38 Python modules with tests, running in simulation, targeting a Raspberry Pi 5</td></tr>
+    <tr><th>A buildable first step</th><td>A solderless v0 at about $621, in three tiers</td></tr>
+  </table>
+
+  <h2>The design</h2>
+  <ul>
+    <li><b>Head:</b> a dome with a rotating three-camera "revolver" drum (main, wide and night), a thermal camera, time-of-flight sensing, a lidar on a pop-up mount, retractable speaker "ears", and an onboard vision board.</li>
+    <li><b>Neck:</b> a three-axis gimbal on brushless gimbal motors with magnetic encoders, plus a scissor lift on twin lead screws. The flat cable through the neck has its bend solved as an elastica at every degree of motion, so it never kinks.</li>
+    <li><b>Base:</b> a kiwi drive on three omniwheels with suspension, three self-righting legs, and about 100 Wh of battery.</li>
+    <li><b>House rules:</b> it must not tip, no belts, discuss before you build, and cute beats everything.</li>
+  </ul>
+
+  <div class="pair">
+    <figure style="--r:1.25"><img src="../img/made/head-cad.webp" alt="A see-through colored 3D drawing of the robot head" loading="lazy"><figcaption>V0 on the screen.</figcaption></figure>
+    <figure style="--r:0.78"><img src="../img/made/head-first.webp" alt="The finished small head with an orange ribbon cable" loading="lazy"><figcaption>V0 on my desk.</figcaption></figure>
+    <figure style="--r:1.25"><img src="../img/made/head-air.webp" alt="A small air sensor board on the side of the head" loading="lazy"><figcaption>Its nose: a CO₂ sensor.</figcaption></figure>
+  </div>
+
+  <h2>Checking every part, honestly</h2>
+  <p>A bill of materials written by AI is only as good as its least-checked line. Eight agents worked in parallel and checked every bought part against its maker's own page: whether it exists as drawn, whether it fits, and what it really costs. The verdicts were real, real with caveats, custom, unverified, or wrong. Five parts didn't exist as drawn, prices came in 37% higher than estimated, and a sensor was missing from the list entirely. All of it went on a 104-item punch list.</p>
+  <blockquote>Fit checks prove nothing about function. Never write "passes" as "works."</blockquote>
+
+  <figure>
+    <img src="../img/made/head-desk.webp" alt="A 3D-printed robot head on a Raspberry Pi case, with a camera and a looping orange ribbon cable" width="1600" height="1275" loading="lazy">
+    <figcaption>V0, the little table version, September 2026: Raspberry Pi 5, a camera and small servos.</figcaption>
+  </figure>
+
+  <h2>On the bench</h2>
+  <p>Smaller builds came first, so the hard parts are proven on real hardware:</p>
+  <ul>
+    <li>An ESP32 car with closed-loop heading and steering firmware (18/18 and 15/15 host tests) and four-microphone direction finding.</li>
+    <li>A servo hand with a bus watchdog (11/11 tests), touch-sensing fingertips, and a breakaway coupling.</li>
+    <li>A moving eye, and a magnetorheological-fluid reflex cell.</li>
+  </ul>
+  <p>The test prints for the robot's own parts started in December 2026.</p>
+
+  <div class="pair">
+    <figure style="--r:1.9"><img src="../img/made/head-tools.webp" alt="The head on a table with a screwdriver, glasses and ribbon cable" loading="lazy"><figcaption>V0, open again.</figcaption></figure>
+    <figure style="--r:1.9"><img src="../img/made/servo-case.webp" alt="A servo board in a printed box with two open doors" loading="lazy"><figcaption>A box with doors for the servo board.</figcaption></figure>
+  </div>
+
+  <p class="stack">Stack: Python CadQuery, three.js, STEP vendor models, Raspberry Pi 5 and Pico, ESP32 (C, ESP-IDF), I2C sensors, Bambu printing. Designed with Claude agents under my rules.</p>
+  <div class="next"><a href="liir.html">← Liir</a><a href="what-isnt.html">Next: What Isn’t →</a></div>
+</article>
+</main>
+<footer class="site"><div class="wide"><span>© 2026 David Pietz</span><a href="mailto:hello@davidpietz.com">hello@davidpietz.com</a></div></footer>
+</body>
+</html>

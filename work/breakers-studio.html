@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breakers Studio · David Pietz</title>
+<meta name="theme-color" content="#FF6A00">
+<meta name="description" content="A game studio staffed by 16 AI agents: a charter, owners, tickets, reviews, trust tiers and budget-capped unattended runs.">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="site"><div class="wide">
+  <a class="name" href="../">David Pietz</a>
+  <nav aria-label="Site"><a href="../#work">Work</a><a href="../#made">Photos</a><a href="../#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap">
+<article class="case">
+  <div class="head">
+  <a class="back" href="../#work">← All work</a>
+  <div><span class="status">October 2026</span></div>
+  <h1>Breakers Studio: a game studio staffed by AI agents</h1>
+  <p class="sub">16 named AI staff · 1,070 tickets · 3,008 commits · a playable Unity game in about six weeks</p>
+  </div>
+
+  <p>I wanted to know whether AI agents could work like a real software organization: owners, reviews, written decisions, budgets and accountability, not a pile of chat windows. So I founded a studio, gave it a charter, hired its staff as Claude Code agents with fixed jobs, and had them build a game I designed, an MMORTS called Breakers.</p>
+
+  <figure>
+    <img src="../img/made/br-mining.webp" alt="A mining ship cutting an asteroid with a fan of lasers, with the game’s panels and radar around the edge" width="1920" height="1080" loading="lazy">
+    <figcaption>In the game: a mining frigate at work.</figcaption>
+  </figure>
+
+  <h2>At a glance</h2>
+  <table class="facts">
+    <tr><th>Staff</th><td>16 agents in 8 departments, each a named Claude Code agent with its own memory, plus a reviewer on OpenAI Codex</td></tr>
+    <tr><th>Work tracked</th><td>1,070 tickets (637 done), 6,793 ticket notes, 21,000 board events, 489 logged decisions</td></tr>
+    <tr><th>Code</th><td>3,008 commits; about 113K lines of C# in the Unity client and about 24K in a headless .NET simulation; 57 builds</td></tr>
+    <tr><th>Reviews</th><td>Every significant deliverable reviewed by someone other than its author; 28 formal reviews, 10 sent back</td></tr>
+    <tr><th>Spend</th><td>About 89K model requests, about $8.9K at API prices, all inside a flat plan; unattended work capped at 10% of the plan</td></tr>
+    <tr><th>Tooling</th><td>A VS Code extension that runs the whole studio (123 builds), a ticket board, a cost dashboard and a phone app</td></tr>
+  </table>
+
+  <h2>A charter, not vibes</h2>
+  <p>The studio runs on a written charter that I approved: departments, who decides what, what needs my approval, trust tiers, unattended runs, task rules, review and reporting. A few of its principles:</p>
+  <ul>
+    <li>"We count finished, integrated, verified work. Not messages, tokens, agents running or lines of code."</li>
+    <li>"Every job has a card, an owner and a reviewer who isn't the author."</li>
+    <li>"David gets decisions, never coordination."</li>
+  </ul>
+  <p><b>The departments:</b></p>
+  <ul>
+    <li><b>Production:</b> Eris, the executive producer.</li>
+    <li><b>Design:</b> Greta (lead), Helen (combat), Nisha (economy).</li>
+    <li><b>Engineering:</b> Eve as CTO, with Clover (gameplay), Rachel (agent systems) and Yuki (client).</li>
+    <li><b>Art, UX and audio:</b> Julia, Ava and Kirsten.</li>
+    <li><b>Quality:</b> Fiona, with Tiara as a cross-vendor reviewer.</li>
+    <li><b>Writing:</b> Katie. <b>Research:</b> Ivi.</li>
+  </ul>
+  <p>Two hires, Jennifer and Katie, joined after a practical exam.</p>
+
+  <h2>Who decides what</h2>
+  <ul>
+    <li>I rule on concepts: what a mechanic <i>is</i>, the look, names, story, anything players pay for, and my yes, maybe or no after playing.</li>
+    <li>Numbers belong to the lane owner. She picks one, writes down the alternatives she weighed, and lets play settle it.</li>
+    <li>Leads own execution inside approved objectives.</li>
+    <li>A disagreement is said once, with a reason and an alternative, then escalated with both views in two lines each.</li>
+    <li>Silence is never approval.</li>
+  </ul>
+
+  <h2>Every job is a ticket; every ticket has a reviewer</h2>
+  <p>The board is SQLite with a command line, an HTTP API and a web page. A ticket can't run without an objective, acceptance criteria, one owner and a named reviewer. Work in progress is capped at three active production tickets studio-wide. Every job ends with a six-line report: Card, Done, Files, Needs David, Hand to, Memory. Decisions are written down within the hour, 489 of them so far.</p>
+  <p>Review follows the work: code goes to Eve for architecture and to Fiona for behavior, numbers to Nisha, art to Julia, screens to Ava, and risky diffs to Tiara on Codex. Two rejected rounds trigger a diagnostic review by the lead. "Automated tests back a review up; they don't replace it."</p>
+
+  <h2>Letting agents work unattended, safely</h2>
+  <p>Autonomy was a policy decision, not a default:</p>
+  <ul>
+    <li><b>Trust tiers live in a file only I change.</b> The dispatcher reads that file and can never write it.</li>
+    <li><b>One agent cleared to run unattended.</b> Every agent is "trusted interactive" by default. Only Clover was cleared to run unattended, and only on tickets flagged <code>auto</code> of kind code or bug, with a $20 and 30-minute fuse per run.</li>
+    <li><b>The dispatcher</b> leases a ticket, clones the repo into a throwaway folder, runs the agent headless behind a pre-tool-use guard, and redacts credentials from logs. <b>The gates decide whether a run passed, not the agent's own report.</b></li>
+    <li><b>Unattended work is capped</b> at 10% of my weekly plan, measured with the plan's own usage figure.</li>
+    <li><b>Writing a single STOP file halts everything.</b></li>
+  </ul>
+  <p>The pilot: two runs, and both passed the gates.</p>
+
+  <h2>Cost as an engineering problem</h2>
+  <p>One engineering conversation passed $316 and compacted twice. The work was good; the overhead wasn't. That led to session rules: one ticket, one session, and a checkpoint when the ticket moves, at around 500K tokens of context, or after one compaction. The checkpoint is written down (on the ticket, in the repo and in memory), so a fresh session picks up without rereading history.</p>
+  <ul>
+    <li>A local dashboard indexes every Claude Code log (4,868 sessions, 306K requests) and prices each request.</li>
+    <li>Every ticket carries its own cost.</li>
+    <li>A "read nudge" fires on the third single-file read in a row, after we found that 16% of all steps were serial reads.</li>
+  </ul>
+
+  <h2>The tooling I built for it</h2>
+  <ul>
+    <li><b>A VS Code extension that is the studio.</b>
+      <ul>
+        <li>Each staff member is her own headless Claude Code session, with live thinking, steps and diffs.</li>
+        <li>Rooms: one-on-one, turn-taking groups, and "huddles" where a team works an order against a dollar budget.</li>
+        <li>Colleagues consult each other through an MCP tool.</li>
+        <li>Gauges show each person's context, spend and cache, and an "Office" floor plan lights up a desk when someone needs me.</li>
+        <li>In a 13-agent stress test I cut update traffic from 1,224.6 MB to 11.1 MB.</li>
+        <li>Claude and Codex agents work in the same room.</li>
+      </ul>
+    </li>
+    <li><b>A phone app:</b> the same panel as an installable web app behind Cloudflare Access, with push notifications when a decision is waiting.</li>
+    <li><b>Line authorship:</b> shadow git repos record which agent wrote each line.</li>
+    <li><b>Per-engineer git worktrees,</b> a nightly push to a private GitHub repo, and a headless night check that runs about 58 simulation checks and reports GREEN or RED.</li>
+  </ul>
+
+  <h2>The game, and AI playtesters</h2>
+  <p>Breakers is an MMORTS where each corporation is a person plus their AI agent, pushing through six rings of "fade" toward a neutron star. The studio produced playable Windows builds with mining, hauling, base building, Homeworld-style fights, and bot corporations whose LLM "generals" talk.</p>
+  <p>Before any human played, the studio ran a six-seat <b>AI alpha</b>. Staff played as competing players: an Opus "player" sat down a few times a day, and a Haiku "agent" held the fort in between. A referee planted canaries to catch information leaking between seats. In one week the alpha ran about 1,900 player sessions and 1,075 general sessions.</p>
+
+  <div class="pair">
+    <figure style="--r:1.8"><img src="../img/made/br-battle.webp" alt="A battle seen from above" loading="lazy"><figcaption>A fight at long range.</figcaption></figure>
+    <figure style="--r:1.75"><img src="../img/made/br-victory.webp" alt="The victory screen" loading="lazy"><figcaption>Won.</figcaption></figure>
+  </div>
+  <div class="pair">
+    <figure style="--r:2.4"><img src="../img/made/br-flagship.webp" alt="A long white starship" loading="lazy"><figcaption>The flagship.</figcaption></figure>
+    <figure style="--r:1.75"><img src="../img/made/br-recon.webp" alt="A flat gray ship with two blue engines" loading="lazy"><figcaption>A scout ship.</figcaption></figure>
+  </div>
+  <div class="pair">
+    <figure style="--r:1.7"><img src="../img/made/br-station.webp" alt="A white space station with a crown of spikes" loading="lazy"><figcaption>The station.</figcaption></figure>
+    <figure style="--r:1.7"><img src="../img/made/br-blueprint.webp" alt="A blue wireframe of a ship" loading="lazy"><figcaption>Every ship opens up like this.</figcaption></figure>
+  </div>
+
+  <h2>What I took from it</h2>
+  <ul>
+    <li><b>Structure beats intelligence.</b> The same models produce much better work with an owner, acceptance criteria and a reviewer than without.</li>
+    <li><b>Separate deciding from doing.</b> My time went to concepts and rulings. The agents handled numbers, execution and coordination.</li>
+    <li><b>Autonomy is something you grant one lane at a time,</b> with a budget, a kill switch and gates that don't take the agent's word for it.</li>
+  </ul>
+
+  <p class="stack">Stack: Claude Code (Opus 5.5, Haiku 5.5), OpenAI Codex, Node, SQLite, the VS Code extension API, MCP, Cloudflare Tunnel and Access, Web Push, Unity 6 (C#), .NET, Blender. The game's design documents are private; builds are available on request.</p>
+  <div class="next"><a href="the-next-copper.html">← The Next Copper</a><a href="agent-costs.html">Next: What an always-on agent costs →</a></div>
+</article>
+</main>
+<footer class="site"><div class="wide"><span>© 2026 David Pietz</span><a href="mailto:hello@davidpietz.com">hello@davidpietz.com</a></div></footer>
+</body>
+</html>

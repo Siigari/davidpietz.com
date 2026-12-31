@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liir · David Pietz</title>
+<meta name="theme-color" content="#FF6A00">
+<meta name="description" content="Passkey identity, an on-device vault and printed recovery cards, built with AI agents and audited like it matters.">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="site"><div class="wide">
+  <a class="name" href="../">David Pietz</a>
+  <nav aria-label="Site"><a href="../#work">Work</a><a href="../#made">Photos</a><a href="../#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap">
+<article class="case">
+  <div class="head">
+  <a class="back" href="../#work">← All work</a>
+  <div><span class="status">Live, invite-only</span></div>
+  <h1>Liir: lose your phone, not your life</h1>
+  <p class="links"><a href="https://liir.net">liir.net</a></p>
+  </div>
+
+  <p>Liir is an identity and recovery product: a passkey-only account, a vault that's encrypted on your own device, and three printed recovery cards, any two of which restore everything. It also gives you a separate email address for every site, and lets AI agents act for you under permissions you grant item by item. I founded it, made the product and security calls, and built it with AI agents, with an independent reviewer on every release.</p>
+
+  <h2>At a glance</h2>
+  <table class="facts">
+    <tr><th>Status</th><td>Live at liir.net since November 2026, invite-only, pre-revenue</td></tr>
+    <tr><th>Size</th><td>953 commits; about 80K lines of JavaScript, TypeScript, Kotlin and C++; 53 test files; 277 design documents</td></tr>
+    <tr><th>Platforms</th><td>Web, a Chrome extension, an Android app (Kotlin), and a Windows 11 passkey provider (C++)</td></tr>
+    <tr><th>Runs on</th><td>My own server: Caddy, a self-hosted mail server with full DNS authentication, backups to disk and Backblaze, and a monthly restore test</td></tr>
+    <tr><th>IP</th><td>A US provisional patent application filed in 2026</td></tr>
+  </table>
+
+  <div class="pair">
+    <figure style="--r:1.5"><img src="../img/made/liir-light.webp" alt="Rings of glowing marks around a bright dot on a dark screen" loading="lazy"><figcaption>The mark on screen.</figcaption></figure>
+    <figure style="--r:1.5"><img src="../img/made/liir-hand.webp" alt="A hand half covering the glowing rings" loading="lazy"><figcaption>Half covered by my hand.</figcaption></figure>
+  </div>
+
+  <h2>Security, audited like it matters</h2>
+  <p>Before shipping, we ran an internal security pass: <b>39 findings, 2 critical and about 22 high</b>. Each one has a full attack chain and line-level evidence, and most are fixed. One example: a stolen session cookie could enroll a new passkey, raise its own access level, and take over the account through recovery. Every later release got its own adversarial review, with numbered findings answered in the commits.</p>
+  <p>The cryptographic design:</p>
+  <ul>
+    <li>Vault keys wrapped with WebAuthn PRF.</li>
+    <li>P-256 ECDH and HKDF for pairing.</li>
+    <li>Ed25519 signatures over RFC 8785 canonical JSON.</li>
+    <li>A pure-JavaScript Argon2id that passes the RFC 9106 test vector, with its key held outside the database.</li>
+    <li>A 7-day wait on recovery, so two printed cards always beat a stolen passkey.</li>
+    <li>Logs with IPs, cookies and auth headers stripped, and a strict CSP on every site.</li>
+  </ul>
+
+  <h2>Native work</h2>
+  <ul>
+    <li><b>A Windows 11 third-party passkey provider in C++:</b> the WebAuthn plugin API, a COM server, MSIX packaging, and private keys kept in the Windows key store.</li>
+    <li><b>An Android companion app</b> in Kotlin.</li>
+    <li><b>An optical decoder for the printed cards,</b> tuned on real phone recordings. Rejected frames went from 756 to 196 ms, and the median time to first read from 10.2 to 5.0 seconds.</li>
+  </ul>
+
+  <h2>Identity for AI agents</h2>
+  <p>Liir defines how an AI agent can act for a person:</p>
+  <ul>
+    <li>Signed "operated by" claims.</li>
+    <li>Per-item permissions for the vault and mail.</li>
+    <li>An identity that survives a change of model, provider or host.</li>
+  </ul>
+  <p>An agent host process holds the agent's keys apart from the model itself, and it's covered by about 280 tests. The pairing protocol is written as a binding wire contract.</p>
+
+  <h2>How it was built</h2>
+  <p>AI agents wrote the code, with one agent per task, each in its own git worktree (about 215 of them), in build-then-review cycles. An independent reviewer agent signed off on each release. Commit messages quote my product rulings with timestamps. I ran it as a business: an LLC, abuse, compliance and breach runbooks, a disaster-recovery plan for the server, and break-even worked out at 51 subscribers.</p>
+
+  <p class="stack">Stack: Node daemons (no framework), SQLite, WebAuthn (@simplewebauthn), Caddy, Stalwart mail, Stripe, restic + Backblaze B2, Kotlin, C++ (Windows WebAuthn plugin API), Chrome MV3.</p>
+  <div class="next"><a href="agent-costs.html">← What an always-on agent costs</a><a href="companion-robot.html">Next: A robot designed as code →</a></div>
+</article>
+</main>
+<footer class="site"><div class="wide"><span>© 2026 David Pietz</span><a href="mailto:hello@davidpietz.com">hello@davidpietz.com</a></div></footer>
+</body>
+</html>

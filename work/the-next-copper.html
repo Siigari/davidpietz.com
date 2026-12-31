@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Next Copper · David Pietz</title>
+<meta name="theme-color" content="#FF6A00">
+<meta name="description" content="A market product for World of Warcraft, built and run by a team of AI agents with separate jobs.">
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../img/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../img/icon-180.png">
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<header class="site"><div class="wide">
+  <a class="name" href="../">David Pietz</a>
+  <nav aria-label="Site"><a href="../#work">Work</a><a href="../#made">Photos</a><a href="../#contact">Contact</a></nav>
+</div></header>
+
+<main class="wrap">
+<article class="case">
+  <div class="head">
+  <a class="back" href="../#work">← All work</a>
+  <div><span class="status">Live since Nov 15, 2026</span></div>
+  <h1>The Next Copper: a market product built and run by a team of AI agents</h1>
+  <p class="links"><a href="https://thenextcopper.com">thenextcopper.com</a> · <a href="https://www.curseforge.com/wow/addons/the-next-copper">The add-on on CurseForge</a></p>
+  </div>
+
+  <p>The Next Copper is a price and market tool for World of Warcraft's Classic+ "Forever" realms. It has three parts: a website with prices and history for 36 auction houses, an in-game add-on, and a small desktop app that keeps the add-on's prices fresh. I designed it and made the product calls. A team of AI agents with separate jobs built it, shipped it, and still runs it.</p>
+
+  <figure>
+    <img src="../img/tnc-auction-house.jpg" alt="The Next Copper add-on inside the in-game auction house: an order book, a supply and demand chart, and price history for Copper Ore." loading="lazy">
+    <figcaption>The add-on inside the auction house: what's for sale, what left the market, and how long the pile would last.</figcaption>
+  </figure>
+
+  <h2>At a glance</h2>
+  <table class="facts">
+    <tr><th>Build time to launch</th><td>About 4 weeks (first commit Nov 10, live Nov 15, 8 releases by Nov 22)</td></tr>
+    <tr><th>Commits</th><td>1,522 across 218 branches, using 153 parallel git worktrees</td></tr>
+    <tr><th>Site</th><td>7,953 static pages, every page with a strict CSP; 70,685 links checked at launch</td></tr>
+    <tr><th>Store</th><td>Cloudflare Worker + D1 (49 migrations), Battle.net sign-in, Stripe</td></tr>
+    <tr><th>Add-on</th><td>Lua, 126 files, tested headlessly in Node through a Lua VM</td></tr>
+    <tr><th>Data</th><td>About 86.6M price snapshots and 13.7M flow rows across 8,000 items</td></tr>
+    <tr><th>Users</th><td>46 accounts in the first 11 days; 277 add-on downloads on CurseForge</td></tr>
+    <tr><th>Today</th><td>Still live: 0 server errors in the latest 30-minute sample, alarms checked every 5 minutes</td></tr>
+  </table>
+
+  <h2>The team</h2>
+  <p>Every agent is a long-running Claude Code session with its own memory and a fixed job.</p>
+  <ul>
+    <li><b>Eve, site, data, store and ops.</b> She wrote the data pipeline, the static site, the store, the launch script and the monitoring. 597 of the 600 commits on the launch branch are hers.</li>
+    <li><b>Karina, the add-on and the desktop app.</b> She led parallel coding agents, each in its own git worktree, read their reports, and cherry-picked their commits. The add-on branch alone has 716 commits.</li>
+    <li><b>Fiona, review.</b> An independent reviewer with sign-off authority. Nothing shipped without her SHIP. She reviewed every add-on commit and ran the launch pass.</li>
+    <li><b>Me, product and rulings.</b> What to build, what's public, what costs money, and pressing go.</li>
+  </ul>
+
+  <h2>What's in it</h2>
+  <ul>
+    <li><b>Data.</b> The pipeline reads Blizzard's auction-house API on a budget that stays under Blizzard's 36,000-calls-an-hour cap. It stores snapshots in SQLite and builds prices, history and flows for every item across 36 houses (US and EU). An hourly export renders the whole site as static pages for Cloudflare Pages.</li>
+    <li><b>Site.</b> Prices and history, deal and flip finders, a crafting tree, guides, a farming map, a bestiary, alerts, accounts and a founder page.</li>
+    <li><b>Store.</b> A Cloudflare Worker with a D1 database: Battle.net OAuth sign-in, Stripe supporter plans and gifts, scheduled alarms, and uploads from the community and from players' journals.</li>
+    <li><b>Add-on.</b> In-game prices, a loot and gold journal, quick deals, a dungeon timer, and gathering and crafting views. New prices load into 24 data slots without a /reload. It also has "the Codex", a separate bestiary add-on that counts every mob a player meets.</li>
+    <li><b>CopperCourier.</b> A small tray app that brings the hourly price files into the add-on and sends a player's journal to their account. It pairs with the account through a one-time loopback listener that checks the nonce, Host and Origin.</li>
+  </ul>
+
+  <figure>
+    <img src="../img/tnc-map.jpg" alt="The in-game map of Elwynn Forest with a heat map of where mining pays best, and a tooltip: about 1.2 gold an hour, Copper Ore 140 an hour." loading="lazy">
+    <figcaption>The farming map: where gathering actually pays, from players' own journals.</figcaption>
+  </figure>
+
+  <h2>What the review caught</h2>
+  <p>Two days before launch, Fiona's launch pass came back <b>NOT READY</b>. Two helpers tested fresh copies of the code on their own ports, and she checked their findings against the code herself. The high-severity findings:</p>
+  <ul>
+    <li><b>A deleted account's paid plan could land on the next person to sign up.</b> SQLite reuses an <code>INTEGER PRIMARY KEY</code> when the newest row is deleted. Cancel only looked at our own table, and a late Stripe webhook would then give the next person the old plan and the old customer's billing portal. Fix: <code>AUTOINCREMENT</code>, and cancel by Stripe customer.</li>
+    <li><b>Look-alike handles.</b> "BIizzard" (capital I) passed the reserved-name check and could post a fake "official notice". Fix: fold look-alike characters before the reserved and taken checks.</li>
+    <li><b>Webhook ordering.</b> An event was marked seen before its work ran, so a failure followed by Stripe's retry would lose the payment. Fix: mark it seen after the work succeeds.</li>
+  </ul>
+  <p>All of it was fixed before launch. The same pass also recorded what held: signature checks (missing, forged, wrong secret, modified body, stale), replay protection, prices taken from config and never from the client, 121/121 worker tests.</p>
+
+  <h2>The launch, as one script</h2>
+  <p>The launch is a single script with a dry run as the default. Every step prints the command, the folder it runs in, what it checks afterwards, and how to undo it. The steps run one at a time, stop at the first failed check, and keep a state file so a rerun skips what's done. Secrets are read from files by path and never printed, logged or put on a command line. New secrets are generated into files, and only their lengths are reported.</p>
+  <p>One rule came from a near miss: read every deploy command's <code>--help</code> before scripting it. The night before launch, a tooling update had quietly turned a "create" command into a public deploy.</p>
+
+  <h2>Measuring honestly</h2>
+  <p>Three days after launch the founder page said about 600 downloads against about 30 accounts. Instead of guessing, Eve traced every request:</p>
+  <div class="funnel">
+    <div><b>1,044</b><span>raw downloads</span></div>
+    <div><b>91%</b><span>were our own deploy checks</span></div>
+    <div><b>39</b><span>distinct human downloaders</span></div>
+    <div><b>27</b><span>accounts (69%)</span></div>
+    <div><b>24</b><span>desktop apps connected</span></div>
+    <div><b>22</b><span>uploading data</span></div>
+  </div>
+  <p>885 of the "downloads" were the launch script's HEAD checks, which confirm the files answer before each deploy. The write-up separates what was measured from what was guessed (that an address is roughly a person) and lists what the numbers can't tell us, like shared addresses, IPv6 churn and deleted accounts. No addresses were stored.</p>
+
+  <h2>Shipping what players asked for</h2>
+  <p>Release notes trace each feature to the words of the player who asked for it. For example, the bestiary's per-drop "eye" toggle answers this request:</p>
+  <blockquote>I'm hoarding earth elemental but I want to see what they're worth without me hoarding it.</blockquote>
+  <p>Every commit in a release has Fiona's SHIP, or a SHIP on the fix that followed it.</p>
+
+  <h2>What I took from it</h2>
+  <ul>
+    <li><b>Give agents jobs, not just tasks.</b> A builder, a reviewer who can say no, and a person who makes the calls catch things a single agent grading its own work does not.</li>
+    <li><b>The gates decide, not the agent's report.</b> Tests, the dry run, the link check and the restore test are the proof. "Done" isn't.</li>
+    <li><b>Count your own traffic first.</b> The biggest number on our dashboard was us.</li>
+  </ul>
+
+  <p class="stack">Stack: Node, SQLite, Cloudflare Pages / Workers / D1, Stripe, Battle.net OAuth, WoW Lua (tested in Node), Caddy, Claude Code agents (Opus 5.5).</p>
+  <div class="next"><a href="../">← Home</a><a href="breakers-studio.html">Next: Breakers Studio →</a></div>
+</article>
+</main>
+<footer class="site"><div class="wide"><span>© 2026 David Pietz</span><a href="mailto:hello@davidpietz.com">hello@davidpietz.com</a></div></footer>
+</body>
+</html>
