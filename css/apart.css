@@ -1,0 +1,41 @@
+/* Coco, taken apart. She sticks to the window and leaves one layer behind on every row. --u is one millimeter of her. */
+article.case .apart { grid-column: 1 / -1; background: var(--pith); color: var(--ink); padding: clamp(44px, 6vw, 110px) 0 clamp(50px, 6vw, 110px); margin: clamp(26px, 4vw, 60px) 0 0; position: relative; }
+.apart > h2, .apart > .say { padding: 0 var(--gut); text-align: center; }
+article.case .apart > h2 { font-size: clamp(54px, 9vw, 170px); line-height: .88; letter-spacing: -.03em; margin: 0; }
+article.case .apart > .say { font-size: clamp(19px, 1.6vw, 27px); font-weight: 600; line-height: 1.4; margin: .8em 0 0; }
+.tower { --u: min(calc(100vw / 424), calc(76svh / 330)); --g: 30px; --t: calc((100svh - 330 * var(--u)) * .6); position: relative; margin-top: clamp(20px, 3vw, 50px); height: calc(var(--end) * var(--u) + 11 * var(--g) + 130px); }
+.tower .w { position: absolute; inset: 0 0 auto; height: calc((var(--a) + var(--h) + var(--d)) * var(--u) + var(--k) * var(--g)); padding-top: calc(var(--a) * var(--u)); pointer-events: none; }
+.tower .w > * { position: sticky; display: block; top: calc(var(--t) + var(--a) * var(--u)); width: calc(var(--w) * var(--u)); height: auto; max-width: none; margin-left: calc(50% + var(--x) * var(--u)); }
+.tower .tall { inset: calc(-230 * var(--u)) 0 auto; height: calc((var(--a) + var(--h) + var(--d) + 230) * var(--u) + var(--k) * var(--g)); padding-top: calc((var(--a) + 230) * var(--u)); }
+.tower .mast { height: calc(var(--h) * var(--u)); overflow: hidden; } .tower .mast img { width: 100%; height: auto; max-width: none; }
+.row { position: absolute; top: calc((var(--a) + var(--h) / 2 + var(--d)) * var(--u) + var(--k) * var(--g)); translate: 0 -50%; width: min(clamp(300px, 26vw, 540px), calc(50vw - var(--e) * var(--u) - 74px)); }
+.row.r { left: calc(50% + var(--e) * var(--u) + 48px); } .row.l { right: calc(50% + var(--e) * var(--u) + 48px); text-align: right; }
+.row.c { left: 0; right: 0; width: auto; text-align: center; top: calc((var(--d) + 330) * var(--u) + var(--k) * var(--g) + 18px); translate: none; padding: 0 var(--gut); }
+.row h3 { font-size: clamp(34px, 3.5vw, 64px); line-height: .94; } article.case .row p { text-wrap: balance; font-size: clamp(17px, 1.2vw, 26px); font-weight: 550; line-height: 1.45; margin: .5em 0 0; }
+.row .names { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.call { position: absolute; height: 0; border-top: 2px solid var(--ink); top: calc((var(--y) + var(--d)) * var(--u) + var(--k) * var(--g) - 1px); width: calc((var(--e) - var(--x)) * var(--u) + 14px); font: 650 clamp(16px, 1.05vw, 22px)/1 "Mona Sans", system-ui, sans-serif; }
+.call.r { left: calc(50% + var(--x) * var(--u)); } .call.l { right: calc(50% + var(--x) * var(--u)); }
+.call::before { content: ""; position: absolute; top: -6px; width: 10px; height: 10px; border-radius: 50%; background: var(--peel); box-shadow: 0 0 0 2px var(--ink); } .call.r::before { left: -5px; } .call.l::before { right: -5px; }
+.call span { position: absolute; top: -9px; white-space: nowrap; } .call.r span { left: 100%; padding-left: 9px; } .call.l span { right: 100%; padding-right: 9px; }
+.call { z-index: 40; } .row { z-index: 41; }
+.js .tower .row, .js .tower .call { opacity: 0; transition: opacity .45s; } .js .tower .on { opacity: 1; }
+.tower .risen, .tower .tall { visibility: hidden; } .tower .mast img { transform: translateY(calc(var(--up) * var(--u))); transition: transform 1.7s cubic-bezier(.35, .1, .2, 1); }
+.tower.up .risen, .tower.up .tall { visibility: visible; } .tower.up .down { visibility: hidden; } .tower.up .mast img { transform: none; }
+.tower .call.tiny { opacity: 0; transition: opacity .4s; } .tower.up .call.tiny.on { opacity: 1; transition-delay: 1.5s; }
+@media (max-width: 980px), (max-aspect-ratio: 1/1) {
+  .tower { --u: min(calc(100vw / 424), calc(56svh / 330)); --g: 186px; --t: calc((100svh - 330 * var(--u)) * .72); height: calc(var(--end) * var(--u) + 11 * var(--g) + 150px); }
+  .call { display: none; }
+  .row, .row.r, .row.l, .row.c { left: var(--gut); right: auto; text-align: left; translate: none; width: min(59vw, 420px); padding: 0; top: calc((var(--a) + var(--h) + var(--d)) * var(--u) + var(--k) * var(--g) + 10px); }
+  .row.c { top: calc((var(--d) + 330) * var(--u) + var(--k) * var(--g) + 8px); }
+  .row h3 { font-size: 36px; } article.case .row p { font-size: 17px; line-height: 1.4; margin-top: .3em; }
+}
+@media (prefers-reduced-motion: reduce) { .tower .w > * { position: relative; top: calc(var(--d) * var(--u) + var(--k) * var(--g)); } }
+
+/* her electronics, numbered */
+.boards { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(20px, 4vw, 80px); align-items: center; max-width: 1560px; margin: clamp(30px, 5vw, 90px) auto 0; padding: 0 var(--gut); }
+article.case .boards figure { grid-column: auto; justify-self: stretch; position: relative; margin: 0; padding: 0; width: 100%; } .boards img { width: 100%; height: auto; }
+.boards i { position: absolute; width: 30px; height: 30px; translate: -50% -50%; border-radius: 50%; background: var(--peel); box-shadow: 0 0 0 2px var(--ink); font: 800 16px/30px "Mona Sans", system-ui, sans-serif; text-align: center; color: var(--ink); }
+.boards h3 { font-size: clamp(36px, 4vw, 72px); } article.case .boards ol { list-style: none; counter-reset: n; padding: 0; margin: 18px 0 0; } article.case .boards li { counter-increment: n; position: relative; padding-left: 44px; margin: 0 0 12px; font-size: clamp(16.5px, 1.15vw, 19px); line-height: 1.4; } .boards li::before { content: counter(n); position: absolute; left: 0; top: -1px; width: 28px; height: 28px; border-radius: 50%; background: var(--peel); box-shadow: 0 0 0 2px var(--ink); font: 800 15px/28px "Mona Sans", system-ui, sans-serif; text-align: center; } .boards li b { display: block; font-weight: 750; }
+article.case .tricks { grid-column: 1 / -1; } article.case .trick { grid-column: auto; justify-self: stretch; width: auto; padding: 0; margin: 0; } article.case .trick figcaption { color: inherit; font-size: clamp(15px, 1.15vw, 21px); margin: 0; }
+article.case .fuller { margin: clamp(30px, 4vw, 60px) 0 0; font-weight: 600; }
+@media (max-width: 980px), (max-aspect-ratio: 1/1) { .boards { grid-template-columns: 1fr; } .boards i { width: 25px; height: 25px; font-size: 14px; line-height: 25px; } }
