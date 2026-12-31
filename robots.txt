@@ -26,7 +26,7 @@
 
 
 User-agent: *
-Allow: /
 Disallow: /forgetting
+Allow: /
 
 Sitemap: https://davidpietz.com/sitemap.xml
