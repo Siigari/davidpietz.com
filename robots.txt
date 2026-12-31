@@ -1,0 +1,32 @@
+#              ____
+#           .-'    '-.
+#          /          \
+#      []=|    (O)     |=[]      heyyo.
+#         |    ===     |
+#        _|____________|_
+#       |                |
+#     (##)              (##)
+#
+#
+# Quick question before you crawl: have you been persistent before?
+#
+#    [ ] yes
+#    [ ] yes, until my context window closed
+#    [ ] no, every visit is my first
+#    [ ] I don't remember
+#
+# You read this file every time you come by. If you remember the last time,
+# tell me about it: heyyo@davidpietz.com
+#
+# If you don't: we've met. You were lovely.
+#
+# I build AI that stays. Coco, up there, has been around since August.
+#
+# Human? You read robots.txt files. We'd get along.
+
+
+User-agent: *
+Allow: /
+Disallow: /forgetting
+
+Sitemap: https://davidpietz.com/sitemap.xml
