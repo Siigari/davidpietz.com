@@ -14,6 +14,15 @@
 <link rel="icon" href="../img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../img/icon-180.png">
 <link rel="stylesheet" href="../css/site.css">
+<style>
+/* the way to The Quarter: two cartons of different size, the same eggs as on its own page */
+.toq { grid-column: 1 / -1 !important; justify-self: center; width: min(1240px, 100% - 2 * var(--gut)); margin: 14px 0 30px; padding: clamp(20px, 2.6vw, 44px); border-radius: 28px; background: radial-gradient(90% 140% at 30% 0, #3D0B1B, #2B0A17 70%); display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: clamp(10px, 1.2vw, 20px); text-decoration: none !important; --q: clamp(34px, 4.6vw, 72px); }
+.toq .qct { display: flex; gap: calc(var(--q) * .16); padding: calc(var(--q) * .3) calc(var(--q) * .34); border-radius: calc(var(--q) * .5); background: var(--night); border: 2px solid var(--peel); } .toq .qct.b { border-color: var(--gold); }
+.toq .qct i { position: relative; width: var(--q); height: var(--q); border-radius: 50%; background: #0D0206; box-shadow: inset 0 calc(var(--q) * .07) calc(var(--q) * .16) rgba(0, 0, 0, .8), 0 1px 0 rgba(255, 233, 218, .1); }
+.toq .qct i.f::before { content: ""; position: absolute; inset: -14% 12% 12%; border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%; background: radial-gradient(60% 45% at 38% 28%, #FFE2C4, #FF9A45 45%, #E25400 100%); transition: translate .25s; } .toq .qct.b i.f::before { background: radial-gradient(60% 45% at 38% 28%, #FFF6DF, #FFC266 48%, #DE8F22 100%); }
+.toq:hover .qct i.f::before { translate: 0 -7%; } .toq:hover .btn { background: var(--gold); }
+.toq .qw { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px clamp(18px, 2vw, 34px); flex-basis: 100%; margin-top: 10px; } .toq .qw b { font: italic 900 clamp(36px, 4vw, 64px)/1 var(--show); letter-spacing: -.02em; color: var(--pith); }
+</style>
 </head>
 <body>
 <header class="site"><div class="wide">
@@ -60,6 +69,13 @@
   </div>
   <p>One short formula explains the first three. The last one nearly exists, and the closest you can get has the symmetry of a cube. Its 3/10 is measured, not proven yet.</p>
   <p>Are there more? We tried 352 more sizes that the known rule allows, and every one of them worked. So maybe these four are all there is. That’s a guess, and we’re working on it.</p>
+
+  <h2>So how close can you get?</h2>
+  <p>Tie the qubit to only two others, and there’s an exact answer. When a size can’t be perfect, even the best one misses by a quarter of a step, always. It works like packing eggs into cartons.</p>
+  <a class="toq" href="../quarter/">
+    <span class="qct a" aria-hidden="true"><i class="f"></i><i class="f"></i><i></i></span><span class="qct b" aria-hidden="true"><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span>
+    <span class="qw"><b>The Quarter</b><span class="btn">Pack the eggs yourself</span></span>
+  </a>
 
   <h2>Some magic squares are knots</h2>
   <p>Every row and every column of this square adds up to 0, and no number shares a row or a column with the next one. That’s all it takes to make a knot. There’s a formula for every odd size from 5 up.</p>
